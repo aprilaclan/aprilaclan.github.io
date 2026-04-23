@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>april aclan · funnel & landing page specialist</title>
+<meta name="description" content="Funnels and landing pages for service businesses ready to stop guessing. Strategic. Clean. Built to scale." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --linen: #F5F1EA;
+    --oat: #E3DBCC;
+    --espresso: #2F2823;
+    --clay: #A67C5A;
+    --ivory: #FBF9F5;
+    --muted: #5A4F47;
+    --body: #3A322C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--linen);
+    color: var(--espresso);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; cursor: pointer; }
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .wordmark {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    text-transform: lowercase;
+  }
+
+  /* Navigation */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.75rem 3rem;
+    border-bottom: 1px solid var(--oat);
+    background: var(--linen);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav .brand { font-size: 1.1rem; }
+  .nav .links {
+    display: flex;
+    gap: 2.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .nav .links a {
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.2s ease;
+  }
+  .nav .links a:hover, .nav .links a.active { color: var(--clay); }
+  .nav .links a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--clay);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 8rem 3rem 6rem;
+    text-align: center;
+  }
+  .hero .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 2.5rem;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: 4.5rem;
+    line-height: 1.08;
+    max-width: 900px;
+    margin: 0 auto 2rem;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em { font-style: italic; color: var(--clay); }
+  .hero p.sub {
+    max-width: 620px;
+    margin: 0 auto 3rem;
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--espresso);
+    color: var(--ivory);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background 0.3s ease;
+    font-family: inherit;
+    border: none;
+  }
+  .btn:hover { background: var(--clay); }
+
+  /* Sections */
+  section { padding: 6rem 3rem; }
+  .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .section-sub {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 4rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* Services preview */
+  .services { background: var(--ivory); }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .service-card {
+    background: var(--linen);
+    padding: 3rem 2.25rem;
+    border: 1px solid var(--oat);
+    transition: all 0.3s ease;
+  }
+  .service-card:hover {
+    border-color: var(--clay);
+    transform: translateY(-4px);
+  }
+  .service-card .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--clay);
+    margin-bottom: 1rem;
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .service-card .price {
+    font-size: 0.78rem;
+    color: var(--clay);
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5rem;
+  }
+  .service-card p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .service-card .more {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--espresso);
+    padding-bottom: 3px;
+  }
+
+  /* Selected work */
+  .work-grid { max-width: 900px; margin: 0 auto; }
+  .work-item {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--oat);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+  }
+  .work-item:last-child { border-bottom: none; }
+  .work-item .tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+  .work-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.65rem;
+    margin-top: 0.5rem;
+  }
+  .work-item p {
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* Approach dark band */
+  .approach {
+    background: var(--espresso);
+    color: var(--linen);
+    text-align: center;
+  }
+  .approach h2 { color: var(--linen); }
+  .approach .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto 2rem;
+    color: var(--oat);
+  }
+  .approach .sig {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--clay);
+    letter-spacing: 0.15em;
+  }
+
+  /* CTA */
+  .cta { text-align: center; padding: 8rem 3rem; }
+
+  /* Footer */
+  footer {
+    background: var(--ivory);
+    padding: 3rem;
+    text-align: center;
+    border-top: 1px solid var(--oat);
+  }
+  footer .fb {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.35em;
+    text-transform: lowercase;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  footer .meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Pages */
+  .page { display: none; animation: fadein 0.5s ease; }
+  .page.active { display: block; }
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* About page */
+  .about-body { max-width: 680px; margin: 0 auto; }
+  .about-body p {
+    font-size: 1.08rem;
+    line-height: 1.9;
+    color: var(--body);
+    margin-bottom: 1.5rem;
+  }
+  .beliefs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 820px;
+    margin: 4rem auto 0;
+  }
+  .belief {
+    padding: 2rem;
+    border-left: 2px solid var(--clay);
+  }
+  .belief p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--espresso);
+  }
+
+  /* Services page */
+  .service-detail {
+    max-width: 820px;
+    margin: 0 auto 3rem;
+    padding: 3rem;
+    background: var(--ivory);
+    border: 1px solid var(--oat);
+  }
+  .service-detail .num-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--clay);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.75rem;
+  }
+  .service-detail h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 2.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .service-detail .meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--oat);
+  }
+  .service-detail p {
+    color: var(--body);
+    line-height: 1.8;
+  }
+  .service-detail .includes-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+  .service-detail ul { list-style: none; margin-bottom: 2rem; }
+  .service-detail li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--oat);
+    color: var(--body);
+  }
+  .service-detail li:before {
+    content: "—";
+    color: var(--clay);
+    margin-right: 0.75rem;
+  }
+
+  /* Contact page */
+  .contact-wrap { max-width: 560px; margin: 0 auto; }
+  .contact-options { display: grid; gap: 1.5rem; }
+  .contact-option {
+    background: var(--ivory);
+    padding: 2rem;
+    border: 1px solid var(--oat);
+  }
+  .contact-option .lbl {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 0.5rem;
+  }
+  .contact-option h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+  .contact-option p {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    color: var(--muted);
+  }
+  .contact-option a.link {
+    color: var(--clay);
+    border-bottom: 1px solid var(--clay);
+    font-size: 0.95rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 780px) {
+    .nav { padding: 1.25rem 1.5rem; flex-direction: column; gap: 1rem; }
+    .nav .links { gap: 1.25rem; font-size: 0.68rem; flex-wrap: wrap; justify-content: center; }
+    .hero { padding: 4rem 1.5rem; }
+    .hero h1 { font-size: 2.5rem; }
+    section { padding: 4rem 1.5rem; }
+    h2 { font-size: 2rem; }
+    .service-grid { grid-template-columns: 1fr; }
+    .work-item { grid-template-columns: 1fr; gap: 1rem; }
+    .beliefs { grid-template-columns: 1fr; }
+    .service-detail { padding: 2rem 1.5rem; }
+    .cta { padding: 5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand wordmark">april aclan</div>
+  <div class="links">
+    <a data-page="home" class="active">Home</a>
+    <a data-page="about">About</a>
+    <a data-page="services">Services</a>
+    <a data-page="contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" data-content="home">
+  <section class="hero">
+    <div class="eyebrow">funnel &amp; landing page specialist</div>
+    <h1>Funnels and landing pages for service businesses ready to <em>stop guessing</em>.</h1>
+    <p class="sub">I design and build conversion focused funnels that turn scattered traffic into booked calls and paying clients. Strategic. Clean. Built to scale.</p>
+    <a class="btn" data-goto="contact">Book a discovery call</a>
+  </section>
+
+  <section class="services">
+    <div class="label">How I can help</div>
+    <h2>Three ways to work together</h2>
+    <p class="section-sub">Scoped, priced, and built to ship. Depending on where you are, one of these will fit.</p>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="num">i.</div>
+        <h3>The Signature Funnel</h3>
+        <div class="price">From USD 1,500</div>
+        <p>End to end funnel build, from lead magnet to booked call. Strategy, copy, design, tech, automations. The whole system.</p>
+        <a class="more" data-goto="services">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="num">ii.</div>
+        <h3>The Landing Page</h3>
+        <div class="price">From USD 600</div>
+        <p>One high converting page for your lead magnet, webinar, or offer. Fast turnaround, designed to perform.</p>
+        <a class="more" data-goto="services">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="num">iii.</div>
+        <h3>The Funnel Audit</h3>
+        <div class="price">USD 250</div>
+        <p>A strategic deep dive on your existing funnel with a written action plan. The fastest way to find what's leaking.</p>
+        <a class="more" data-goto="services">Learn more →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Selected work</div>
+    <h2>Recent projects</h2>
+    <p class="section-sub">A look at work across training, design, and real estate.</p>
+    <div class="work-grid">
+      <div class="work-item">
+        <div>
+          <div class="tag">Training</div>
+          <h3>Radiation Safety Training</h3>
+        </div>
+        <p>Rebuilt marketing operations from the ground up. Google Ads setup, Constant Contact email automation, and a content calendar that runs itself. Consistent lead flow and clean handoff from marketing to sales.</p>
+      </div>
+      <div class="work-item">
+        <div>
+          <div class="tag">Design Firm</div>
+          <h3>Building Design Queensland</h3>
+        </div>
+        <p>Supporting daily operations and funnel activity across WordPress, Zoho, AwardForce, and Humanitix. Streamlining how leads move from inquiry to booked consultation.</p>
+      </div>
+      <div class="work-item">
+        <div>
+          <div class="tag">Real Estate</div>
+          <h3>Property Management CRM</h3>
+        </div>
+        <p>Built a lead to sale CRM dashboard with automated pipeline tracking, lead scoring, and reporting. The team sees exactly where deals are and what needs attention.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach">
+    <div class="label" style="color: var(--clay);">How I work</div>
+    <h2>Fewer clients. Deeper work.</h2>
+    <p class="quote">Clear timelines and clear deliverables. You'll always know what's happening, what's next, and what I need from you. No surprise invoices. No disappearing acts.</p>
+    <div class="sig">april</div>
+  </section>
+
+  <section class="cta">
+    <div class="label">Start here</div>
+    <h2>Let's build something that works.</h2>
+    <p class="section-sub">A free 20 minute discovery call. If we're a fit, we'll scope the project. If not, you'll still walk away with direction.</p>
+    <a class="btn" data-goto="contact">Book a call</a>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" data-content="about">
+  <section class="hero">
+    <div class="eyebrow">about</div>
+    <h1>The short version: I build funnels that <em>convert</em>.</h1>
+    <p class="sub">The longer version is below.</p>
+  </section>
+  <section>
+    <div class="about-body">
+      <p>I didn't start in marketing. I started in operations, quietly running the back end for founders who were brilliant at their craft and buried in everything else. CRMs, SOPs, project management, team coordination. The unseen work that keeps businesses functional.</p>
+      <p>What I noticed, across every client, was the same pattern. Beautiful offers. Smart founders. And marketing that was doing almost nothing. Landing pages that looked fine but converted like brochures. Email lists that went quiet. Lead magnets that disappeared into a spreadsheet and never became a sale.</p>
+      <p>So I went deep on the thing that actually moves revenue: funnels.</p>
+      <p>Today I build funnels and landing pages for coaches, consultants, and service based businesses who want their marketing to produce measurable results, not just activity. Go High Level, Make.com, WordPress, Zoho, Humanitix, whatever the stack requires. The tools aren't the work. The strategy is.</p>
+      <p>My operations background is the unfair advantage I bring to funnel work. I don't design a page and walk away. I build the full system around it. The lead capture, the tagging, the nurture sequence, the booking flow, the follow up. Everything talks to everything, and you get to focus on the work only you can do.</p>
+      <p>I'm based in Iloilo, Philippines, working with a small number of clients at a time. When I'm not building, I'm home with my husband Kent and our son Kaleb, usually cooking something involving bangus or figuring out what to plant next in the garden.</p>
+      <p>Good work comes from a grounded life. I run my business that way.</p>
+    </div>
+    <div class="beliefs">
+      <div class="belief"><p>Strategy beats tools. The best tech stack won't save a weak offer.</p></div>
+      <div class="belief"><p>Copy does the selling. Design gets out of its way.</p></div>
+      <div class="belief"><p>Simple systems scale. Complicated systems collapse.</p></div>
+      <div class="belief"><p>Fewer, better clients. For them and for me.</p></div>
+    </div>
+  </section>
+  <section class="cta">
+    <h2>Curious if we'd work well together?</h2>
+    <p class="section-sub" style="margin-bottom: 2rem;">Let's start with a conversation.</p>
+    <a class="btn" data-goto="contact">Book a discovery call</a>
+  </section>
+</div>
+
+<!-- SERVICES -->
+<div class="page" data-content="services">
+  <section class="hero">
+    <div class="eyebrow">services</div>
+    <h1>Three ways to <em>work together</em>.</h1>
+    <p class="sub">Each one is scoped, priced, and built to ship.</p>
+  </section>
+  <section>
+    <div class="service-detail">
+      <div class="num-big">I.</div>
+      <h3>The Signature Funnel</h3>
+      <div class="meta">From USD 1,500 · 3 to 4 weeks · Limited to 2 projects per month</div>
+      <p>A complete funnel build, designed to turn cold traffic into booked calls or paying clients. For founders with a strong offer who need the full system built right the first time.</p>
+      <div class="includes-label">Includes</div>
+      <ul>
+        <li>Strategy session and funnel map</li>
+        <li>Conversion copywriting for all pages and emails</li>
+        <li>Custom designed landing and thank you pages</li>
+        <li>Email nurture sequence, 5 to 7 emails</li>
+        <li>CRM pipeline setup with tagging and automations</li>
+        <li>Booking integration with Calendly, Zoho, or your tool of choice</li>
+        <li>Lead magnet delivery automation</li>
+        <li>14 days of post launch optimization</li>
+      </ul>
+      <a class="btn" data-goto="contact">Book a call to scope your funnel</a>
+    </div>
+
+    <div class="service-detail">
+      <div class="num-big">II.</div>
+      <h3>The Landing Page</h3>
+      <div class="meta">From USD 600 · 7 to 10 days</div>
+      <p>One high converting landing page. Ideal for lead magnets, webinar registrations, or a single focused offer. Fast, clean, and built to perform.</p>
+      <div class="includes-label">Includes</div>
+      <ul>
+        <li>Conversion focused copy</li>
+        <li>Custom landing page design</li>
+        <li>Mobile optimization</li>
+        <li>Form or booking integration</li>
+        <li>Lead magnet delivery automation</li>
+        <li>Analytics setup</li>
+      </ul>
+      <a class="btn" data-goto="contact">Book a call</a>
+    </div>
+
+    <div class="service-detail">
+      <div class="num-big">III.</div>
+      <h3>The Funnel Audit</h3>
+      <div class="meta">USD 250 · 5 business days</div>
+      <p>A strategic deep dive on your existing funnel with a written action plan. For founders who have a funnel running but can't tell why it's underperforming.</p>
+      <div class="includes-label">Includes</div>
+      <ul>
+        <li>Video walkthrough of your current funnel</li>
+        <li>Written audit report with prioritized recommendations</li>
+        <li>30 minute strategy call to walk through the fixes</li>
+      </ul>
+      <a class="btn" data-goto="contact">Book an audit</a>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" data-content="contact">
+  <section class="hero">
+    <div class="eyebrow">contact</div>
+    <h1>Let's <em>talk</em>.</h1>
+    <p class="sub">The best way to work together is to start with a short call. No pitch, no pressure. Just a conversation about what you're building and whether I'm the right person to help.</p>
+  </section>
+  <section>
+    <div class="contact-wrap">
+      <div class="contact-options">
+        <div class="contact-option">
+          <div class="lbl">Option 1</div>
+          <h3>Book a discovery call</h3>
+          <p>20 minutes, free, no obligation. Pick a time that works for you.</p>
+          <a class="link">Open booking link →</a>
+        </div>
+        <div class="contact-option">
+          <div class="lbl">Option 2</div>
+          <h3>Send a message</h3>
+          <p>Prefer to email first? Reach me directly.</p>
+          <a class="link" href="mailto:aprilgemaclan@gmail.com">aprilgemaclan@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="fb">april aclan</div>
+  <div class="meta">funnel &amp; landing page specialist · iloilo, philippines · aprilgemaclan@gmail.com</div>
+</footer>
+
+<script>
+  (function(){
+    function go(name){
+      document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+      var target = document.querySelector('[data-content="' + name + '"]');
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav .links a').forEach(function(a){
+        if (a.getAttribute('data-page') === name) a.classList.add('active');
+        else a.classList.remove('active');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-page], [data-goto]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        e.preventDefault();
+        var name = el.getAttribute('data-page') || el.getAttribute('data-goto');
+        if (name) go(name);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
